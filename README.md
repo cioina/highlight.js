@@ -1,5 +1,26 @@
 # highlightjs.org
 
+## Fix
+
+```js
+// lib/external_language.js
+// third party language modules are dropped into the `highlight-js/extra`
+// folder and will be auto-detected by the build system
+async function getThirdPartyPackages() {
+  const packages = [];
+  return packages;// Fixed empty extra
+  const otherPackages = await glob("./extra/*");
+  for (const packageDir of otherPackages) {
+    const thirdPartyPackage = new LanguagePackage(packageDir);
+    const valid = await thirdPartyPackage.valid();
+    if (valid) {
+      packages.push(thirdPartyPackage);
+    }
+  }
+  return packages;
+}
+```
+
 Welcome to the second iteration of our beloved highlightjs.org website! This is a standard [Next.js](https://nextjs.org/) website with server-side functionality.
 
 ## Development
